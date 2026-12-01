@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عيد ميلاد حسن عون ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Tahoma, Arial, sans-serif;
+  background: radial-gradient(circle, #243653, #080d19 75%);
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 30px 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.hidden {
+  display: none !important;
+}
+
+h1 {
+  color: #f5d58b;
+  font-size: 29px;
+}
+
+p {
+  line-height: 2;
+}
+
+button {
+  background: linear-gradient(135deg, #c99b43, #ffe6a6);
+  color: #171421;
+  border: none;
+  border-radius: 30px;
+  padding: 13px 27px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 12px;
+}
+
+input {
+  margin: 20px;
+  max-width: 90%;
+}
+
+.photo-box {
+  position: relative;
+  width: 205px;
+  height: 205px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid #e9c77c;
+  box-shadow: 0 0 25px #d6ad59;
+  margin: 20px;
+}
+
+.photo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-box.scanning::after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  background: #00eaff;
+  box-shadow: 0 0 20px #00eaff, 0 0 40px #00eaff;
+  animation: scan 1.3s linear infinite;
+}
+
+@keyframes scan {
+  from { top: -10px; }
+  to { top: 210px; }
+}
+
+#scanStatus {
+  color: #00eaff;
+  font-weight: bold;
+  min-height: 30px;
+}
+
+.envelopes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(130px, 1fr));
+  gap: 18px;
+  width: 100%;
+  max-width: 450px;
+  margin-top: 25px;
+}
+
+.envelope {
+  min-height: 155px;
+  border: 1px solid #d6ad59;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #25334b, #111a2b);
+  padding: 20px 8px;
+  cursor: pointer;
+  transition: .3s;
+  box-shadow: 0 5px 20px #0006;
+}
+
+.envelope:hover {
+  transform: translateY(-7px);
+  background: #34445e;
+}
+
+.envelope .symbol {
+  display: block;
+  font-size: 45px;
+  margin-bottom: 10px;
+}
+
+.envelope strong {
+  color: #f5d58b;
+}
+
+.letter {
+  background: #fff7e7;
+  color: #302719;
+  padding: 28px 22px;
+  border-radius: 18px;
+  max-width: 500px;
+  width: 95%;
+  margin: 20px auto;
+  line-height: 2.2;
+  box-shadow: 0 0 30px #0008;
+  animation: appear .7s ease;
+}
+
+.letter h2 {
+  color: #916a2b;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.final-heart {
+  font-size: 75px;
+  animation: beat 1s infinite;
+}
+
+@keyframes beat {
+  50% { transform: scale(1.2); }
+}
+
+#home h1 {
+  margin-bottom: 5px;
+}
+
+.small {
+  color: #d8cba9;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- شاشة البداية -->
+<section class="page" id="welcome">
+
+  <h1>🎂 كل سنة وأنت طيب يا بابا 🎂</h1>
+
+  <p>عندي ليك هدية صغيرة، بس معمولة من قلبي ❤️</p>
+
+  <div class="photo-box hidden" id="photoBox">
+    <img id="preview" alt="صورة بابا">
+  </div>
+
+  <p>اختار صورتك الأول يا بابا ❤️</p>
+
+  <input type="file" id="photoInput" accept="image/*">
+
+  <p id="scanStatus"></p>
+
+  <button id="openButton" onclick="enterSite()">
+    افتح هديتك ❤️
+  </button>
+
+</section>
+
+<!-- صفحة الظروف -->
+<section class="page hidden" id="home">
+
+  <h1>💌 أربع رسايل ليك يا بابا 💌</h1>
+
+  <p>كل ظرف جواه كلام من قلبي ليك.. افتحهم واحد واحد ❤️</p>
+
+  <div class="envelopes">
+
+    <div class="envelope" onclick="openLetter(0)">
+      <span class="symbol">💌</span>
+      <strong>من قلبي ليك</strong>
+      <p class="small">افتح الرسالة الأولى</p>
+    </div>
+
+    <div class="envelope" onclick="openLetter(1)">
+      <span class="symbol">✉️</span>
+      <strong>شكرًا يا بابا</strong>
+      <p class="small">افتح الرسالة الثانية</p>
+    </div>
+
+    <div class="envelope" onclick="openLetter(2)">
+      <span class="symbol">💙</span>
+      <strong>أمنية ليك</strong>
+      <p class="small">افتح الرسالة الثالثة</p>
+    </div>
+
+    <div class="envelope" onclick="openLetter(3)">
+      <span class="symbol">🎁</span>
+      <strong>آخر مفاجأة</strong>
+      <p class="small">افتح الرسالة الأخيرة</p>
+    </div>
+
+  </div>
+
+  <div id="letterArea" class="hidden">
+    <div class="letter">
+      <h2 id="letterTitle"></h2>
+      <p id="letterText"></p>
+    </div>
+
+    <button onclick="closeLetter()">رجوع للظروف 💌</button>
+  </div>
+
+</section>
+
+<!-- الشاشة الأخيرة -->
+<section class="page hidden" id="ending">
+
+  <div class="final-heart">❤️</div>
+
+  <h1>كل سنة وأنت طيب يا حسن عون</h1>
+
+  <p>
+    الهدية خلصت، بس حبي ليك ملوش آخر.
+    <br>
+    ربنا يخليك لينا ويفضل وجودك منور حياتنا.
+    <br>
+    بحبك يا بابا ❤️
+  </p>
+
+  <p class="small">من ابنك اللي بيحبك أكتر مما تتخيل</p>
+
+  <button onclick="location.reload()">ابدأ من جديد</button>
+
+</section>
+
+<script>
+
+const messages = [
+  {
+    title: "❤️ من قلبي ليك",
+    text: `يا بابا، كل سنة وأنت طيب، وكل سنة وأنت منور حياتنا.
+يمكن أنا مش بعرف أعبّر عن اللي جوايا كتير، بس صدقني أنت عندي بالدنيا كلها.
+وجودك في حياتي نعمة كبيرة، وربنا ما يحرمنيش منك أبدًا.`
+  },
+
+  {
+    title: "💛 شكرًا على كل حاجة",
+    text: `عارف يا بابا، يمكن في حاجات كتير عملتها عشاني وأنا لسه صغير ومفهمتش قيمتها.
+ويمكن في تعب شيلته علشانا ومتكلمتش عنه.
+بس أنا عايزك تعرف إني مقدّر كل حاجة، ومهما عملت مش هوفيك حقك.`
+  },
+
+  {
+    title: "💙 أمنية ليك",
+    text: `نفسي أشوفك دايمًا مرتاح ومبسوط.
+ونفسي أكون سبب في ضحكتك زي ما كنت دايمًا بتحاول تكون سبب في فرحتنا.
+ربنا يديك الصحة وراحة البال، ويحققلك كل اللي نفسك فيه.`
+  },
+
+  {
+    title: "🎁 آخر رسالة",
+    text: `يا أحلى أب في الدنيا، أنا مش محتاج مناسبة عشان أقولك إني بحبك.
+بس النهارده حبيت أعملك حاجة تفضل فاكرها.
+ووعد مني إني هحاول أخليك فخور بيا، وأردلك ولو جزء صغير من اللي عملته عشاني.
+كل سنة وأنت طيب يا حسن عون.
+ابنك اللي بيحبك ❤️`
+  }
+];
+
+let opened = [false, false, false, false];
+
+function enterSite() {
+
+  const file = document.getElementById("photoInput").files[0];
+
+  if (!file) {
+    alert("اختار صورتك الأول يا بابا ❤️");
+    return;
+  }
+
+  if (!file.type.startsWith("image/")) {
+    alert("من فضلك اختار صورة صحيحة");
+    return;
+  }
+
+  const reader = new FileReader();
+
+  document.getElementById("openButton").disabled = true;
+  document.getElementById("scanStatus").innerText =
+    "جاري تجهيز صورتك...";
+
+  reader.onload = function(e) {
+
+    const preview = document.getElementById("preview");
+
+    preview.src = e.target.result;
+
+    document.getElementById("photoBox").classList.remove("hidden");
+
+    setTimeout(() => {
+
+      document.getElementById("photoBox").classList.add("scanning");
+
+      document.getElementById("scanStatus").innerText =
+        "جاري فحص الصورة...";
+
+      setTimeout(() => {
+
+        document.getElementById("photoBox").classList.remove("scanning");
+
+        document.getElementById("scanStatus").innerText =
+          "تم التعرف على صاحب عيد الميلاد ❤️";
+
+        setTimeout(() => {
+
+          document.getElementById("welcome").classList.add("hidden");
+          document.getElementById("home").classList.remove("hidden");
+
+        }, 1200);
+
+      }, 3000);
+
+    }, 500);
+
+  };
+
+  reader.onerror = function() {
+    document.getElementById("scanStatus").innerText =
+      "حصلت مشكلة في قراءة الصورة، جرب تاني";
+    document.getElementById("openButton").disabled = false;
+  };
+
+  reader.readAsDataURL(file);
+
+}
+
+function openLetter(index) {
+
+  opened[index] = true;
+
+  document.querySelector(".envelopes").classList.add("hidden");
+
+  document.getElementById("letterArea").classList.remove("hidden");
+
+  document.getElementById("letterTitle").innerText =
+    messages[index].title;
+
+  document.getElementById("letterText").innerText =
+    messages[index].text;
+
+}
+
+function closeLetter() {
+
+  document.getElementById("letterArea").classList.add("hidden");
+
+  if (opened.every(Boolean)) {
+
+    document.getElementById("home").classList.add("hidden");
+    document.getElementById("ending").classList.remove("hidden");
+
+  } else {
+
+    document.querySelector(".envelopes").classList.remove("hidden");
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
